@@ -1,0 +1,95 @@
+# Default configuration for insurance pricing optimization
+
+data:
+  raw_data_path: "data/raw/"
+  processed_data_path: "data/processed/"
+  n_samples: 10000
+  random_seed: 42
+  
+  categorical_features:
+    - "health_status"
+    - "coverage_type"
+    - "region"
+    - "occupation"
+  
+  numerical_features:
+    - "age"
+    - "coverage_amount"
+    - "previous_claims"
+    - "income"
+    - "credit_score"
+  
+  train_start_date: "2020-01-01"
+  train_end_date: "2022-12-31"
+  test_start_date: "2023-01-01"
+  test_end_date: "2023-12-31"
+
+model:
+  model_type: "xgboost"
+  cv_folds: 5
+  cv_strategy: "time_series_split"
+  
+  hyperparameters:
+    xgboost:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    
+    lightgbm:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    
+    neural_network:
+      hidden_layers: [128, 64, 32]
+      dropout_rate: 0.2
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 100
+      patience: 10
+
+evaluation:
+  regression_metrics:
+    - "mae"
+    - "mse"
+    - "rmse"
+    - "mape"
+    - "r2"
+    - "gini"
+  
+  insurance_metrics:
+    - "lift_curve"
+    - "calibration"
+    - "profit_margin"
+    - "loss_ratio"
+  
+  backtest_start_date: "2023-01-01"
+  backtest_end_date: "2023-12-31"
+  
+  confidence_levels: [0.95, 0.99]
+
+risk:
+  max_premium_increase: 0.5
+  min_premium_decrease: 0.1
+  regulatory_compliance: true
+  fairness_constraints: true
+  drift_threshold: 0.1
+  performance_threshold: 0.8
+
+# General settings
+project_name: "insurance_pricing_optimization"
+version: "1.0.0"
+random_seed: 42
+log_level: "INFO"
+log_file: null
+
+# Output paths
+output_dir: "assets/"
+model_dir: "assets/models/"
+plots_dir: "assets/plots/"
